@@ -17,6 +17,12 @@ de este repositorio, que reenvía a `bayronlondonoc.github.io/<nombre-nuevo>/...
 Al renombrar otro repositorio con GitHub Pages, agrega la pareja en `renombrados` dentro de
 `404.html` y una fila en esta tabla.
 
-No hace falta para:
-- `websites-examples/<proyecto>/` → tiene su propio `404.html` en ese repositorio.
-- `invita/` → tiene sus propias redirecciones en ese repositorio.
+También cubre repositorios borrados:
+
+| Ruta vieja | Va a |
+|---|---|
+| `websites-examples/<proyecto>/…` | `/<proyecto>/…` (hotel-eden-parque-del-cafe, hotel-portal-central, hotel-tres-altares, pos-restaurantes) |
+| `websites-examples/` | Lista de las propuestas |
+| `invita/…` | `https://detalles-iota.vercel.app/…` (repo privado `detalles`), conservando la clave del `#` |
+
+Mientras un repositorio viejo exista con GitHub Pages, sus rutas las atiende él y estas reglas no se usan.

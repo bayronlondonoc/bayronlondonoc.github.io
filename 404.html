@@ -6,28 +6,55 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Esta página se mudó</title>
 <script>
-  // Repos renombrados: reenvía /<nombre-viejo>/<resto> a /<nombre-nuevo>/<resto>,
-  // conservando la búsqueda (?…) y el fragmento (#…).
+  // Reenvía links viejos a su dirección nueva, conservando la subpágina, ?… y #…
   (function () {
+    var resto = function (r) { return (r || "/") + location.search + location.hash; };
+
+    // 1. Repos renombrados: /<viejo>/<resto> -> /<nuevo>/<resto>
     var renombrados = {
       "propuesta-hotel-azulado": "hotel-azulado",
       "propuesta-trekker-glamping": "glamping-trekker",
       "propuesta-el-nido-acacias": "hotel-el-nido-acacias",
       "mint-medellin": "hotel-mint-medellin"
     };
-    var m = location.pathname.match(/^\/([^\/]+)(\/.*)?$/);
-    if (m && renombrados[m[1]]) {
-      location.replace("/" + renombrados[m[1]] + (m[2] || "/") + location.search + location.hash);
+    // 2. Proyectos que vivían dentro de websites-examples: /websites-examples/<p>/<resto> -> /<p>/<resto>
+    var separados = ["hotel-eden-parque-del-cafe", "hotel-portal-central", "hotel-tres-altares", "pos-restaurantes"];
+    // 3. invita (detalles, ahora privado en Vercel): /invita/<resto> -> detalles/<resto>
+    var detalles = "https://detalles-iota.vercel.app";
+
+    var p = location.pathname;
+    var m = p.match(/^\/([^\/]+)(\/.*)?$/);
+    if (!m) return;
+    if (renombrados[m[1]]) return location.replace("/" + renombrados[m[1]] + resto(m[2]));
+    if (m[1] === "invita") return location.replace(detalles + resto(m[2]));
+    if (m[1] === "websites-examples") {
+      var s = (m[2] || "/").match(/^\/([^\/]+)(\/.*)?$/);
+      if (s && separados.indexOf(s[1]) > -1) return location.replace("/" + s[1] + resto(s[2]));
+      document.documentElement.className = "galeria";
     }
   })();
 </script>
 <style>
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f5f1ea; color: #1d1b18; font: 16px/1.5 system-ui, sans-serif; text-align: center; padding: 24px; }
+  a { color: #8a5a3b; }
+  ul { list-style: none; padding: 0; }
+  .lista, .galeria .vacio { display: none; }
+  .galeria .lista { display: block; }
 </style>
 </head>
 <body>
   <main>
-    <h1>Esta página no existe</h1>
+    <div class="vacio"><h1>Esta página no existe</h1></div>
+    <div class="lista">
+      <h1>Las propuestas se mudaron</h1>
+      <p>Cada una tiene ahora su propia dirección:</p>
+      <ul>
+        <li><a href="/hotel-tres-altares/">Hotel Tres Altares</a></li>
+        <li><a href="/hotel-eden-parque-del-cafe/">Hotel El Edén Parque del Café</a></li>
+        <li><a href="/hotel-portal-central/">Hotel Portal Central</a></li>
+        <li><a href="https://mise-pos-medellin.vercel.app/">Mise, POS para restaurantes</a></li>
+      </ul>
+    </div>
   </main>
 </body>
 </html>
