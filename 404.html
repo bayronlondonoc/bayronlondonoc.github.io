@@ -10,26 +10,39 @@
   (function () {
     var resto = function (r) { return (r || "/") + location.search + location.hash; };
 
-    // 1. Repos renombrados: /<viejo>/<resto> -> /<nuevo>/<resto>
+    // 1. Repos que se mudaron a la organización Tinto-y-Codigo (17-dic-2026):
+    //    /<repo>/<resto> -> tinto-y-codigo.github.io/<repo>/<resto>
+    var org = "https://tinto-y-codigo.github.io";
+    var movidos = [
+      "tinto-y-codigo", "hotel-mint-medellin", "hotel-el-nido-acacias", "glamping-trekker",
+      "hotel-azulado", "hotel-tres-altares", "hotel-portal-central", "hotel-eden-parque-del-cafe",
+      "hotel-moet-medellin", "rios-de-agua-living", "cafe-conexion", "propuesta-biclak-inmobiliaria",
+      "propuesta-canal-unico", "propuesta-tomas-marulanda", "barber-saas", "olive-spa-rediseno",
+      "propuesta-skin-celle", "jhoana-osorio-arquitecta"
+    ];
+    // 2. Repos renombrados: /<viejo>/<resto> -> <nuevo>/<resto>
     var renombrados = {
-      "propuesta-hotel-azulado": "hotel-azulado",
-      "propuesta-trekker-glamping": "glamping-trekker",
-      "propuesta-el-nido-acacias": "hotel-el-nido-acacias",
-      "mint-medellin": "hotel-mint-medellin"
+      "propuesta-hotel-azulado": org + "/hotel-azulado",
+      "propuesta-trekker-glamping": org + "/glamping-trekker",
+      "propuesta-el-nido-acacias": org + "/hotel-el-nido-acacias",
+      "mint-medellin": org + "/hotel-mint-medellin",
+      "madame-web": "/senorita-y-web"
     };
-    // 2. Proyectos que vivían dentro de websites-examples: /websites-examples/<p>/<resto> -> /<p>/<resto>
+    var destino = function (n) { return movidos.indexOf(n) > -1 ? org + "/" + n : renombrados[n]; };
+    // 3. Proyectos que vivían dentro de websites-examples: /websites-examples/<p>/<resto>
     var separados = ["hotel-eden-parque-del-cafe", "hotel-portal-central", "hotel-tres-altares", "pos-restaurantes"];
-    // 3. invita (detalles, ahora privado en Vercel): /invita/<resto> -> detalles/<resto>
+    // 4. invita (detalles, ahora privado en Vercel): /invita/<resto> -> detalles/<resto>
     var detalles = "https://detalles-iota.vercel.app";
 
     var p = location.pathname;
     var m = p.match(/^\/([^\/]+)(\/.*)?$/);
     if (!m) return;
-    if (renombrados[m[1]]) return location.replace("/" + renombrados[m[1]] + resto(m[2]));
+    var d = destino(m[1]);
+    if (d) return location.replace(d + resto(m[2]));
     if (m[1] === "invita") return location.replace(detalles + resto(m[2]));
     if (m[1] === "websites-examples") {
       var s = (m[2] || "/").match(/^\/([^\/]+)(\/.*)?$/);
-      if (s && separados.indexOf(s[1]) > -1) return location.replace("/" + s[1] + resto(s[2]));
+      if (s && separados.indexOf(s[1]) > -1) return location.replace((destino(s[1]) || "/" + s[1]) + resto(s[2]));
       document.documentElement.className = "galeria";
     }
   })();
@@ -49,9 +62,9 @@
       <h1>Las propuestas se mudaron</h1>
       <p>Cada una tiene ahora su propia dirección:</p>
       <ul>
-        <li><a href="/hotel-tres-altares/">Hotel Tres Altares</a></li>
-        <li><a href="/hotel-eden-parque-del-cafe/">Hotel El Edén Parque del Café</a></li>
-        <li><a href="/hotel-portal-central/">Hotel Portal Central</a></li>
+        <li><a href="https://tinto-y-codigo.github.io/hotel-tres-altares/">Hotel Tres Altares</a></li>
+        <li><a href="https://tinto-y-codigo.github.io/hotel-eden-parque-del-cafe/">Hotel El Edén Parque del Café</a></li>
+        <li><a href="https://tinto-y-codigo.github.io/hotel-portal-central/">Hotel Portal Central</a></li>
         <li><a href="https://mise-pos-medellin.vercel.app/">Mise, POS para restaurantes</a></li>
       </ul>
     </div>

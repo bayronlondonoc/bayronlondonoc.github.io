@@ -26,3 +26,20 @@ También cubre repositorios borrados:
 | `invita/…` | `https://detalles-iota.vercel.app/…` (repo privado `detalles`), conservando la clave del `#` |
 
 Mientras un repositorio viejo exista con GitHub Pages, sus rutas las atiende él y estas reglas no se usan.
+
+## Repos movidos a la organización Tinto-y-Codigo (2026-12-17)
+
+Estos repos pasaron a `github.com/Tinto-y-Codigo`, así que su página ahora está en
+`tinto-y-codigo.github.io/<repo>/`. El `404.html` reenvía `bayronlondonoc.github.io/<repo>/…` allá
+(lista `movidos`). Los nombres viejos de la tabla de arriba también van directo a la organización.
+
+`tinto-y-codigo`, `hotel-mint-medellin`, `hotel-el-nido-acacias`, `glamping-trekker`, `hotel-azulado`,
+`hotel-tres-altares`, `hotel-portal-central`, `hotel-eden-parque-del-cafe`, `hotel-moet-medellin`,
+`rios-de-agua-living`, `cafe-conexion`, `propuesta-biclak-inmobiliaria`, `propuesta-canal-unico`,
+`propuesta-tomas-marulanda`, `barber-saas`, `olive-spa-rediseno`, `propuesta-skin-celle`,
+`jhoana-osorio-arquitecta`.
+
+Sin página (privados, también movidos): `cafe-conexion-web`, `hero-cafe-conexion`, `veta-rediseno`,
+`canal-unico`, `spa-medellin`.
+
+`madame-web` se renombró a `senorita-y-web` (sigue en esta cuenta): `/madame-web/…` va a `/senorita-y-web/…`.
