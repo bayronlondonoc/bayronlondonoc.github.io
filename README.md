@@ -42,4 +42,4 @@ Estos repos pasaron a `github.com/Tinto-y-Codigo`, así que su página ahora est
 Sin página (privados, también movidos): `cafe-conexion-web`, `hero-cafe-conexion`, `veta-rediseno`,
 `canal-unico`, `spa-medellin`.
 
-`madame-web` se renombró a `senorita-y-web` (sigue en esta cuenta): `/madame-web/…` va a `/senorita-y-web/…`.
+`madame-web` estuvo unas horas como `senorita-y-web` el 2026-12-17 y volvió a `madame-web`: `/senorita-y-web/…` va a `/madame-web/…`.
