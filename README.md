@@ -43,3 +43,12 @@ Sin página (privados, también movidos): `cafe-conexion-web`, `hero-cafe-conexi
 `canal-unico`, `spa-medellin`.
 
 `madame-web` estuvo unas horas como `senorita-y-web` el 2026-12-17 y volvió a `madame-web`: `/senorita-y-web/…` va a `/madame-web/…`.
+
+## `cafe-conexion/`: borra la carta vieja de los teléfonos (2026-12-27)
+
+La carta de Café Conexión vivía en `bayronlondonoc.github.io/cafe-conexion/menu/` y guardaba una
+copia en el teléfono de quien la abría (un service worker). Desde la mudanza esa dirección no
+existe, así que la copia vieja se quedaba para siempre. `cafe-conexion/menu/sw.js` y
+`cafe-conexion/menu-vereda/sw.js` la reemplazan: borran lo guardado, se dan de baja y recargan, y
+el `404.html` reenvía a la dirección nueva. **No borrarlos**, ni aunque la página se vuelva a
+encender: no estorban al reenvío (es la única ruta de `cafe-conexion/` que atiende este repo).
